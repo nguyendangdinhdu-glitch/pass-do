@@ -26,6 +26,7 @@ header{background:var(--brand);color:#fff;padding-block:18px 22px}
 .top h1{font-size:32px;line-height:1.05;font-weight:800;margin-right:auto}
 nav a{color:inherit;text-decoration:none;font-weight:600}
 .top nav{display:flex;gap:4px}.top nav a{padding:11px 14px;border-radius:10px}.top nav a[aria-current]{background:var(--tag);color:#21143f}
+#acc{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:11px 14px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #ffffff80;color:#fff;font-weight:600;text-decoration:none}
 header input{border:0;background:#fff;color:#21143f;min-height:52px}header input::placeholder{color:#625680}
 .tabs{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);background:var(--field);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 .tabs a{display:grid;justify-items:center;gap:2px;padding:9px 2px;font-size:13px;color:var(--soft)}.tabs a[aria-current]{color:var(--link)}
@@ -33,7 +34,7 @@ header input{border:0;background:#fff;color:#21143f;min-height:52px}header input
 @media(min-width:760px){.tabs{display:none}body{padding-bottom:40px}}@media(max-width:759px){.top nav{display:none}}
 </style>
 <header><div class="wrap">
-<div class="top"><h1>Pass Đồ</h1><nav aria-label="Chính"><a href="#kham-pha">Khám phá</a><a href="#da-luu">Đã lưu</a><a href="#dang-do">Đăng đồ</a><a href="#cua-toi">Của tôi</a></nav></div>
+<div class="top"><h1>Pass Đồ</h1><nav aria-label="Chính"><a href="#kham-pha">Khám phá</a><a href="#da-luu">Đã lưu</a><a href="#dang-do">Đăng đồ</a><a href="#cua-toi">Của tôi</a></nav><a id="acc" href="#tai-khoan">Đăng nhập</a></div>
 <input id="q" type="search" placeholder="Tìm giáo trình, quạt, bàn học…" aria-label="Tìm món đồ">
 </div></header>
 <nav class="tabs" aria-label="Điều hướng">
@@ -78,7 +79,7 @@ main{padding-top:18px}
 form{display:grid;gap:16px;max-width:680px;margin-top:18px}
 form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
-#prev{width:180px}#prev:empty{display:none}#err{color:var(--red);font-weight:600}#err:empty{display:none}
+#prev{width:180px}#prev:empty{display:none}#err,#aerr{color:var(--red);font-weight:600}#err:empty,#aerr:empty{display:none}
 </style>
 <section id="v-form" hidden>
 <h2 id="ft">Đăng món muốn pass</h2>
@@ -92,6 +93,17 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}
 <p id="err" role="alert"></p>
 <div class="own"><button class="btn" id="send">Đăng món</button><button class="btn o" type="button" id="cancel">Hủy</button></div>
 </form></section>
+<section id="v-acc" hidden>
+<h2 id="at">Đăng nhập</h2>
+<form id="aform" novalidate style="max-width:420px">
+<p class="small" id="ahint"></p>
+<label>Tên đăng nhập<input id="user" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+<label>Mật khẩu<input id="pass" type="password" maxlength="72" autocomplete="current-password"></label>
+<p id="aerr" role="alert"></p>
+<div class="own"><button class="btn" id="asend">Đăng nhập</button><button class="btn o" type="button" id="amode">Tạo tài khoản mới</button></div>
+</form>
+<div class="empty" id="ame" hidden><p>Bạn đang đăng nhập với tên <b id="aname"></b>.</p><button class="btn o" id="logout">Đăng xuất</button></div>
+</section>
 <p class="small" style="margin-top:36px;padding-top:14px;border-top:1.5px solid var(--line)">Bản demo: các món không có số Zalo là dữ liệu mẫu. Tên và số Zalo bạn nhập sẽ hiện cho mọi người dùng app. <button class="btn o" id="reset" style="margin-top:8px">Tải lại danh sách</button></p>
 </main>
 
@@ -119,20 +131,21 @@ const SUPABASE_URL='https://fzmujsdzzskunexxouhv.supabase.co';
 const SUPABASE_KEY='sb_publishable_kBkrgYoV30xgdhrLzH9HMg_3sqE_ap4'; // khóa công khai, không dán khóa secret vào đây
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 const KEY='passdo-saved';
-let uid='',ready=false,loadErr='',db={items:[],saved:[]};
+let uid='',me=null,ready=false,loadErr='',db={items:[],saved:[]};
 try{db.saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db.saved))}catch{}};
 // Đổi qua lại giữa cột trong bảng mon_do và dữ liệu trên màn hình
-const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),mine:!!uid&&r.nguoi_dang===uid});
+const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),mine:!!me&&r.tai_khoan_id===me.id});
 const toRow=m=>({ten:m.name,loai:m.cat,gia:m.price,tinh_trang:m.cond,khu_vuc:m.area,mo_ta:m.desc,nguoi_ban:m.who,zalo:m.tel,anh_url:m.photo||'',hinh_mau:m.art,trang_thai:m.state});
 const ok=({data,error})=>{if(error)throw error;return data};
 async function load(){
+ const first=!ready;
  try{
   if(!sb)throw Error('Không tải được thư viện Supabase.');
-  if(!uid){let {session}=ok(await sb.auth.getSession());if(!session)session=ok(await sb.auth.signInAnonymously()).session;uid=session.user.id}
+  if(!uid){let {session}=ok(await sb.auth.getSession());if(!session)session=ok(await sb.auth.signInAnonymously()).session;me=ok(await sb.rpc('tai_khoan_hien_tai'));uid=session.user.id;account()}
   db.items=ok(await sb.from('mon_do').select('*').order('tao_luc',{ascending:false}).limit(200)).map(fromRow);loadErr='';
- }catch(e){console.error(e);loadErr=/anonymous/i.test(e.message)?'Chưa bật đăng nhập ẩn danh trong Supabase.':/mon_do/.test(e.message)?'Chưa có bảng mon_do. Hãy chạy file tao-bang.sql trong Supabase.':'Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.'}
- ready=true;if(view!=='dang-do')list();
+ }catch(e){console.error(e);loadErr=/anonymous/i.test(e.message)?'Chưa bật đăng nhập ẩn danh trong Supabase.':e.code==='PGRST202'?'Chưa có phần tài khoản. Hãy chạy file tai-khoan.sql trong Supabase.':/mon_do/.test(e.message)?'Chưa có bảng mon_do. Hãy chạy file tao-bang.sql trong Supabase.':'Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.'}
+ ready=true;if(first)route();else if(!$('v-list').hidden)list();
 }
 async function upload(dataUrl){
  const blob=await(await fetch(dataUrl)).blob(),path=uid+'/'+Date.now()+'.jpg';
@@ -175,12 +188,12 @@ function list(){
  $('grid').innerHTML=r.map(m=>`<article class="card"><button class="open" data-open="${esc(m.id)}"><span class="pic">${pic(m)}${m.state?`<span class="state">${esc(m.state)}</span>`:''}<span class="price">${money(m.price)}</span></span><b>${esc(m.name)}</b><span class="small">${esc(m.area)}, ${ago(m.at).toLowerCase()}</span></button>${view==='cua-toi'?`<div class="own"><button class="btn" data-act="sold" data-id="${esc(m.id)}">${m.state==='Đã pass'?'Mở lại':'Đã pass'}</button><button class="btn o" data-act="hold" data-id="${esc(m.id)}">${m.state==='Đang giữ'?'Bỏ giữ':'Giữ'}</button><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn o" data-act="del" data-id="${esc(m.id)}">Xóa</button></div>`:`<button class="heart" data-heart="${esc(m.id)}" aria-label="Lưu món" aria-pressed="${db.saved.includes(m.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg></button>`}</article>`).join('')||`<div class="empty" style="grid-column:1/-1"><p>${ex||q?'Không có món nào khớp. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.':view==='da-luu'?'Bạn chưa lưu món nào. Bấm hình trái tim để lưu.':'Bạn chưa đăng món nào.'}</p>${ex||q?'<button class="btn" data-clear>Xóa bộ lọc</button>':'<a class="btn" href="#'+(view==='da-luu'?'kham-pha':'dang-do')+'">'+(view==='da-luu'?'Xem đồ đang pass':'Đăng món đầu tiên')+'</a>'}</div>`;
 }
 function route(){
- const h=location.hash.slice(1);view=['da-luu','dang-do','cua-toi'].includes(h)?h:'kham-pha';
- const f=view==='dang-do';if(!f&&editing)resetForm();
- $('v-form').hidden=!f;$('v-list').hidden=f;$('tools').hidden=view!=='kham-pha';
+ const h=location.hash.slice(1);view=['da-luu','dang-do','cua-toi','tai-khoan'].includes(h)?h:'kham-pha';
+ const need=view==='dang-do'||view==='cua-toi',a=view==='tai-khoan'||(ready&&need&&!me),f=view==='dang-do'&&!a&&ready;if(!f&&editing)resetForm();
+ $('v-form').hidden=!f;$('v-list').hidden=f||a;$('v-acc').hidden=!a;$('ahint').textContent=need?'Đăng nhập để đăng món và quản lý món của bạn.':'';$('tools').hidden=view!=='kham-pha';
  $('lt').textContent={'da-luu':'Món đã lưu','cua-toi':'Món tôi đăng'}[view]||'Đồ đang pass';
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if($('dlg').open)$('dlg').close();if(!f)list();scrollTo(0,0);
+ if($('dlg').open)$('dlg').close();if(!f&&!a)list();scrollTo(0,0);
 }
 const go=h=>location.hash==='#'+h?route():location.hash=h;
 
@@ -215,7 +228,28 @@ $('form').onsubmit=async e=>{e.preventDefault();
  $('send').disabled=false};
 function edit(m){go('dang-do');setTimeout(()=>{editing=m.id;photo=m.photo||'';$('ft').textContent='Sửa món';$('send').textContent='Lưu thay đổi';$('name').value=m.name;$('cost').value=m.price.toLocaleString('vi-VN');$('cat').value=m.cat;$('cond').value=m.cond;$('area').value=m.area;$('desc').value=m.desc;$('who').value=m.who;$('tel').value=m.tel;$('prev').innerHTML=pic(m)},60)}
 
-// ===== 6. Sự kiện =====
+// ===== 6. Tài khoản =====
+let signup=false;
+function account(){$('acc').textContent=me?me.ten:'Đăng nhập';$('aform').hidden=!!me;$('ame').hidden=!me;$('aname').textContent=me?me.ten:'';$('at').textContent=me?'Tài khoản':signup?'Tạo tài khoản':'Đăng nhập';$('asend').textContent=signup?'Tạo tài khoản':'Đăng nhập';$('amode').textContent=signup?'Tôi đã có tài khoản':'Tạo tài khoản mới';$('pass').autocomplete=signup?'new-password':'current-password'}
+$('amode').onclick=()=>{signup=!signup;$('aerr').textContent='';account()};
+$('aform').onsubmit=async e=>{e.preventDefault();
+ const ten=$('user').value.trim().toLowerCase(),mk=$('pass').value;
+ const bad=!/^[a-z0-9_]{3,20}$/.test(ten)?['user','Tên đăng nhập gồm 3 đến 20 ký tự: chữ không dấu, số hoặc dấu gạch dưới.']:!mk?['pass','Bạn chưa nhập mật khẩu.']:signup&&mk.length<8?['pass','Mật khẩu cần ít nhất 8 ký tự.']:0;
+ if(bad){$('aerr').textContent=bad[1];$(bad[0]).focus();return}
+ $('asend').disabled=$('amode').disabled=true;$('aerr').textContent='';
+ try{
+  if(!uid)await load();if(!uid)throw Error(loadErr);
+  const r=ok(await sb.rpc(signup?'dang_ky':'dang_nhap',{p_ten:ten,p_mat_khau:mk}));
+  if(r.loi)$('aerr').textContent=r.loi;
+  else{const moi=signup;me=r;signup=false;$('aform').reset();account();await load();if(view==='tai-khoan')go('kham-pha');else route();toast(moi?'Đã tạo tài khoản':'Đã đăng nhập')}
+ }catch(x){console.error(x);$('aerr').textContent=loadErr||'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'}
+ $('asend').disabled=$('amode').disabled=false};
+$('logout').onclick=async()=>{$('logout').disabled=true;
+ try{ok(await sb.rpc('dang_xuat'));const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;uid='';me=null;resetForm();account();await load();go('kham-pha');toast('Đã đăng xuất')}
+ catch(x){console.error(x);toast('Chưa đăng xuất được. Kiểm tra mạng rồi thử lại.')}
+ $('logout').disabled=false};
+
+// ===== 7. Sự kiện =====
 document.addEventListener('click',async e=>{const t=e.target.closest('[data-open],[data-heart],[data-act],[data-cat],[data-clear]');if(!t)return;const d=t.dataset;
  if(d.open)detail(d.open);
  else if(d.heart){db.saved=db.saved.includes(d.heart)?db.saved.filter(x=>x!==d.heart):[...db.saved,d.heart];save();if(view==='da-luu')list();else t.setAttribute('aria-pressed',db.saved.includes(d.heart))}
@@ -229,7 +263,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-open
     toast('Đã xóa món',async()=>{const {error}=await sb.from('mon_do').insert({id:m.id,tao_luc:new Date(m.at).toISOString(),...toRow(m)});await load();if(error)toast('Không hoàn tác được')})}
   }catch(x){console.error(x);toast('Chưa làm được. Kiểm tra mạng rồi thử lại.')}}});
 for(const i of['fp','fa','fs'])$(i).onchange=list;
-$('q').oninput=()=>{if(view==='dang-do')go('kham-pha');else list()};
+$('q').oninput=()=>{if($('v-list').hidden)go('kham-pha');else list()};
 $('reset').onclick=load;
 addEventListener('hashchange',route);chips();route();
 load().then(()=>{if(uid)sb.channel('mon_do').on('postgres_changes',{event:'*',schema:'public',table:'mon_do'},load).subscribe()});
