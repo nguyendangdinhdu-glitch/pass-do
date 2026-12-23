@@ -23,7 +23,8 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px 
 <style>
 header{background:var(--brand);color:#fff;padding-block:18px 22px}
 .top{display:flex;align-items:center;gap:20px;margin-bottom:16px}
-.top h1{font-size:32px;line-height:1.05;font-weight:800;margin-right:auto}
+.school{background:#fff;padding-block:10px}.school img{display:block;width:auto;height:56px;max-width:100%;object-fit:contain;object-position:left}
+.name{margin-right:auto}.name h1{font-size:32px;line-height:1.05;font-weight:800}.name p{margin-top:5px;font-weight:600;line-height:1.3;color:var(--tag)}
 nav a{color:inherit;text-decoration:none;font-weight:600}
 .top nav{display:flex;gap:4px}.top nav a{padding:11px 14px;border-radius:10px}.top nav a[aria-current]{background:var(--tag);color:#21143f}
 #acc{flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:11px 14px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #ffffff80;color:#fff;font-weight:600;text-decoration:none}
@@ -32,10 +33,11 @@ header input{border:0;background:#fff;color:#21143f;min-height:52px}header input
 .tabs a{display:grid;justify-items:center;gap:2px;padding:9px 2px;font-size:13px;color:var(--soft)}.tabs a[aria-current]{color:var(--link)}
 .n{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#c4202f;color:#fff;font-size:13px;line-height:22px;font-weight:600;text-align:center}.tabs a{position:relative}.tabs .n{position:absolute;top:3px;left:calc(50% + 4px);margin:0;min-width:20px;line-height:20px;padding:0 5px;font-size:12px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media(min-width:760px){.tabs{display:none}body{padding-bottom:40px}}@media(max-width:759px){.top nav{display:none}}
+.top nav a{white-space:nowrap}@media(min-width:760px){.name p{white-space:nowrap}}@media(min-width:760px) and (max-width:1139px){.top{flex-wrap:wrap;row-gap:12px}.top nav{order:3;width:100%;margin-left:-14px}}@media(min-width:760px){.tabs{display:none}body{padding-bottom:40px}}@media(max-width:759px){.top nav{display:none}.school img{height:44px}.name p{font-size:15px}}
 </style>
+<div class="school"><div class="wrap"><img src="logo-hcmute.webp" width="1000" height="188" alt="Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh (HCM-UTE)"></div></div>
 <header><div class="wrap">
-<div class="top"><h1>Pass Đồ</h1><nav aria-label="Chính"><a href="#kham-pha">Khám phá</a><a href="#da-luu">Đã lưu</a><a href="#dang-do">Đăng đồ</a><a href="#cua-toi">Của tôi</a><a href="#quan-tri" data-admin hidden>Quản trị<span class="n" hidden></span></a></nav><a id="acc" href="#tai-khoan">Đăng nhập</a></div>
+<div class="top"><div class="name"><h1>Pass Đồ</h1><p>Bạn cần pass đồ hãy qua Zalo</p></div><nav aria-label="Chính"><a href="#kham-pha">Khám phá</a><a href="#da-luu">Đã lưu</a><a href="#dang-do">Đăng đồ</a><a href="#cua-toi">Của tôi</a><a href="#quan-tri" data-admin hidden>Quản trị<span class="n" hidden></span></a></nav><a id="acc" href="#tai-khoan">Đăng nhập</a></div>
 <input id="q" type="search" placeholder="Tìm giáo trình, quạt, bàn học…" aria-label="Tìm món đồ">
 </div></header>
 <nav class="tabs" aria-label="Điều hướng">
