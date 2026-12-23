@@ -30,11 +30,12 @@ nav a{color:inherit;text-decoration:none;font-weight:600}
 header input{border:0;background:#fff;color:#21143f;min-height:52px}header input::placeholder{color:#625680}
 .tabs{position:fixed;inset:auto 0 0;z-index:5;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--field);border-top:1.5px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
 .tabs a{display:grid;justify-items:center;gap:2px;padding:9px 2px;font-size:13px;color:var(--soft)}.tabs a[aria-current]{color:var(--link)}
+.n{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:11px;background:#c4202f;color:#fff;font-size:13px;line-height:22px;font-weight:600;text-align:center}.tabs a{position:relative}.tabs .n{position:absolute;top:3px;left:calc(50% + 4px);margin:0;min-width:20px;line-height:20px;padding:0 5px;font-size:12px}
 .tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:760px){.tabs{display:none}body{padding-bottom:40px}}@media(max-width:759px){.top nav{display:none}}
 </style>
 <header><div class="wrap">
-<div class="top"><h1>Pass Đồ</h1><nav aria-label="Chính"><a href="#kham-pha">Khám phá</a><a href="#da-luu">Đã lưu</a><a href="#dang-do">Đăng đồ</a><a href="#cua-toi">Của tôi</a><a href="#quan-tri" data-admin hidden>Quản trị</a></nav><a id="acc" href="#tai-khoan">Đăng nhập</a></div>
+<div class="top"><h1>Pass Đồ</h1><nav aria-label="Chính"><a href="#kham-pha">Khám phá</a><a href="#da-luu">Đã lưu</a><a href="#dang-do">Đăng đồ</a><a href="#cua-toi">Của tôi</a><a href="#quan-tri" data-admin hidden>Quản trị<span class="n" hidden></span></a></nav><a id="acc" href="#tai-khoan">Đăng nhập</a></div>
 <input id="q" type="search" placeholder="Tìm giáo trình, quạt, bàn học…" aria-label="Tìm món đồ">
 </div></header>
 <nav class="tabs" aria-label="Điều hướng">
@@ -42,7 +43,7 @@ header input{border:0;background:#fff;color:#21143f;min-height:52px}header input
 <a href="#da-luu"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg>Đã lưu</a>
 <a href="#dang-do"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>Đăng đồ</a>
 <a href="#cua-toi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Của tôi</a>
-<a href="#quan-tri" data-admin hidden><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Quản trị</a></nav>
+<a href="#quan-tri" data-admin hidden><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg>Quản trị<span class="n" hidden></span></a></nav>
 
 <style>
 main{padding-top:18px}
@@ -64,6 +65,7 @@ main{padding-top:18px}
 .heart{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
 .heart svg{width:22px;fill:none;stroke:#c4202f;stroke-width:2}.heart[aria-pressed=true] svg{fill:#c4202f}
 .empty{padding:48px 0;display:grid;gap:14px;justify-items:start}
+.note{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.4;background:color-mix(in srgb,var(--tag) 22%,var(--bg))}.note.bad{background:color-mix(in srgb,#c4202f 20%,var(--bg))}.card .note b{display:inline;margin:0}
 .own{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.own button{min-height:44px;padding:6px 12px;font-size:14px}
 </style>
 <main class="wrap">
@@ -94,6 +96,7 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}#cl
 <label>Tình trạng<select id="cond"><option>Như mới</option><option>Còn tốt</option><option>Có trầy xước</option><option>Cần sửa nhẹ</option></select></label><label>Nơi nhận<select id="area"></select></label></div>
 <label>Mô tả<textarea id="desc" rows="4" maxlength="500" placeholder="Dùng bao lâu, có lỗi gì, khi nào lấy được"></textarea></label>
 <div class="two"><label>Tên bạn<input id="who" maxlength="40" autocomplete="name"></label><label>Số Zalo<input id="tel" inputmode="tel" maxlength="14" placeholder="10 số, bắt đầu bằng 0"></label></div>
+<p class="small">Món mới cần admin duyệt trước khi mọi người thấy. Sửa tên, ảnh, mô tả hoặc liên hệ cũng cần duyệt lại.</p>
 <p id="err" role="alert"></p>
 <div class="own"><button class="btn" id="send">Đăng món</button><button class="btn o" type="button" id="cancel">Hủy</button></div>
 </form></section>
@@ -110,21 +113,27 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}#cl
 </section>
 
 <style>
+.queue{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;margin-top:12px}
+.rev{display:flex;flex-direction:column;border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--field)}.rev .pic{border-radius:0;aspect-ratio:16/9}.rev .pic img{object-fit:contain;background:#21143f}
+.rev>div{display:grid;gap:8px;padding:14px 16px 16px;flex:1;align-content:start}.rev h3{font-size:18px;line-height:1.3;overflow-wrap:anywhere}.rev p{overflow-wrap:anywhere;white-space:pre-line}.rev .own{margin-top:auto;padding-top:6px}.rev .own button{flex:1}
+.tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:6px;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--tag) 28%,var(--bg))}.tag.bad{background:color-mix(in srgb,#c4202f 26%,var(--bg))}
 .afilt{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px;max-width:640px;margin:14px 0 10px}
 .rows{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--field)}
 .row{display:grid;grid-template-columns:72px minmax(0,1fr) 120px 140px auto;align-items:center;gap:14px;padding:12px 14px}.row+.row{border-top:1.5px solid var(--line)}
 .row .pic{border-radius:8px}.row b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.row strong{max-width:120px;text-align:right;font-variant-numeric:tabular-nums}
 .row .own{margin:0;flex-wrap:nowrap}.row .open{border-radius:8px}.btn.d{background:none;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.d:hover{background:#c4202f;color:#fff}
 .rows>p{padding:28px 18px}
-#cfm{width:min(420px,calc(100% - 32px));margin:auto;border-radius:16px;padding:22px}#cfm .own{margin-top:18px;justify-content:flex-end}
+#cfm,#rej{width:min(420px,calc(100% - 32px));margin:auto;border-radius:16px;padding:22px}#cfm .own{margin-top:18px;justify-content:flex-end}
 @media(max-width:900px){.row{grid-template-columns:72px minmax(0,1fr) auto}.row select{grid-column:1/3}.row .own{grid-column:3}}
-@media(max-width:559px){.row{gap:10px;padding:12px}.afilt{grid-template-columns:minmax(0,1fr) 130px}}
+@media(max-width:559px){.row{gap:10px;padding:12px}.row:has(.own>:nth-child(3)) :is(select,.own){grid-column:1/-1}.row .own:has(>:nth-child(3))>*{flex:1}.afilt{grid-template-columns:minmax(0,1fr) 130px}}
 </style>
 <section id="v-admin" hidden>
 <h2>Quản trị món đồ</h2>
-<div class="afilt"><input id="aq" type="search" placeholder="Tìm tên món, người bán, số Zalo" aria-label="Tìm trong tất cả món"><select id="as" aria-label="Lọc trạng thái"><option value="*">Mọi trạng thái</option><option value="">Đang bán</option><option>Đang giữ</option><option>Đã pass</option></select></div>
+<div class="chips" id="atabs" style="margin-top:12px"><button data-tab="cho">Chờ duyệt<span class="n" hidden></span></button><button data-tab="all">Tất cả món</button></div>
+<div id="a-cho"></div>
+<div id="a-all"><div class="afilt"><input id="aq" type="search" placeholder="Tìm tên món, người bán, số Zalo" aria-label="Tìm trong tất cả món"><select id="as" aria-label="Lọc trạng thái"><option value="*">Mọi trạng thái</option><option value="">Đang bán</option><option>Đang giữ</option><option>Đã pass</option></select></div>
 <p class="small" id="acount" aria-live="polite" style="margin-bottom:8px"></p>
-<div class="rows" id="rows"></div>
+<div class="rows" id="rows"></div></div>
 </section>
 <p class="small" style="margin-top:36px;padding-top:14px;border-top:1.5px solid var(--line)">Bản demo: các món không có số Zalo là dữ liệu mẫu. Tên và số Zalo bạn nhập sẽ hiện cho mọi người dùng app. <button class="btn o" id="reset" style="margin-top:8px">Tải lại danh sách</button></p>
 </main>
@@ -143,6 +152,7 @@ dialog::backdrop{background:#150f2bb3}
 </style>
 <dialog id="dlg" aria-label="Chi tiết món"><button id="x" aria-label="Đóng">×</button><div class="det" id="det"></div></dialog>
 <dialog id="cfm" aria-labelledby="cfmt"><h3 id="cfmt">Xóa món này?</h3><p id="cfmp" style="margin-top:8px"></p><div class="own"><button class="btn o" id="cfmn">Giữ lại</button><button class="btn d" id="cfmy">Xóa vĩnh viễn</button></div></dialog>
+<dialog id="rej" aria-labelledby="rejt"><form id="rejf" style="margin:0"><h3 id="rejt">Từ chối bài này?</h3><p class="small" id="rejp"></p><label>Lý do gửi cho người đăng<select id="rejv"><option>Ảnh hoặc nội dung phản cảm</option><option>Hàng cấm hoặc không phù hợp</option><option>Thông tin sai hoặc có dấu hiệu lừa đảo</option><option>Không phải đồ cần pass</option><option>Ảnh không rõ món đồ</option><option>Bài trùng lặp</option></select></label><div class="own" style="margin:0;justify-content:flex-end"><button class="btn o" type="button" id="rejn">Hủy</button><button class="btn d">Từ chối</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -159,7 +169,7 @@ let uid='',me=null,ready=false,loadErr='',db={items:[],saved:[]};
 try{db.saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db.saved))}catch{}};
 // Đổi qua lại giữa cột trong bảng mon_do và dữ liệu trên màn hình
-const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,max:r.gia_max||0,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),mine:!!me&&r.tai_khoan_id===me.id});
+const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,max:r.gia_max||0,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,duyet:r.duyet,why:r.ly_do,at:Date.parse(r.tao_luc),mine:!!me&&r.tai_khoan_id===me.id});
 const toRow=m=>({ten:m.name,loai:m.cat,gia:m.price,gia_max:m.max||null,tinh_trang:m.cond,khu_vuc:m.area,mo_ta:m.desc,nguoi_ban:m.who,zalo:m.tel,anh_url:m.photo||'',hinh_mau:m.art,trang_thai:m.state});
 const ok=({data,error})=>{if(error)throw error;return data};
 async function load(){
@@ -169,7 +179,7 @@ async function load(){
   if(!uid){let {session}=ok(await sb.auth.getSession());if(!session)session=ok(await sb.auth.signInAnonymously()).session;me=ok(await sb.rpc('tai_khoan_hien_tai'));uid=session.user.id;account()}
   db.items=ok(await sb.from('mon_do').select('*').order('tao_luc',{ascending:false}).limit(me?.admin?1000:200)).map(fromRow);loadErr='';
  }catch(e){console.error(e);loadErr=/anonymous/i.test(e.message)?'Chưa bật đăng nhập ẩn danh trong Supabase.':e.code==='PGRST202'?'Chưa có phần tài khoản. Hãy chạy file tai-khoan.sql trong Supabase.':/mon_do/.test(e.message)?'Chưa có bảng mon_do. Hãy chạy file tao-bang.sql trong Supabase.':'Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.'}
- ready=true;if(first)route();else if(!$('v-list').hidden)list();else if(!$('v-admin').hidden)admin();
+ ready=true;badge();if(first)route();else if(!$('v-list').hidden)list();else if(!$('v-admin').hidden)admin();
 }
 async function upload(dataUrl){
  const blob=await(await fetch(dataUrl)).blob(),path=uid+'/'+Date.now()+'.jpg';
@@ -205,12 +215,12 @@ function chips(){$('chips').innerHTML=['',...CATS].map(c=>`<button data-cat="${c
 function list(){
  if(!ready||loadErr){$('count').textContent=loadErr||'Đang tải…';$('grid').innerHTML='';if(!db.items.length)return}
  const q=plain($('q').value.trim()),p=$('fp').value,a=$('fa').value,s=$('fs').value,ex=view==='kham-pha';
- let r=db.items.filter(m=>view==='cua-toi'?m.mine:view==='da-luu'?db.saved.includes(m.id):m.state!=='Đã pass');
+ let r=db.items.filter(m=>view==='cua-toi'?m.mine:m.duyet==='duyet'&&(view==='da-luu'?db.saved.includes(m.id):m.state!=='Đã pass'));
  r=r.filter(m=>!q||plain(m.name+' '+m.desc+' '+m.cat).includes(q));
  if(ex)r=r.filter(m=>(!cat||m.cat===cat)&&(p===''||m.price<=+p)&&(!a||m.area===a));
  r.sort((x,y)=>ex&&s==='low'?x.price-y.price:ex&&s==='high'?(y.max||y.price)-(x.max||x.price):y.at-x.at);
  $('count').textContent=loadErr||r.length+' món';
- $('grid').innerHTML=r.map(m=>`<article class="card"><button class="open" data-open="${esc(m.id)}"><span class="pic">${pic(m)}${m.state?`<span class="state">${esc(m.state)}</span>`:''}<span class="price${m.max?' r':''}">${price(m)}</span></span><b>${esc(m.name)}</b><span class="small">${esc(m.area)}, ${ago(m.at).toLowerCase()}</span>${m.max&&m.state!=='Đã pass'?'<br><span class="nego">Thương lượng</span>':''}</button>${view==='cua-toi'?`<div class="own"><button class="btn" data-act="sold" data-id="${esc(m.id)}">${m.state==='Đã pass'?'Mở lại':'Đã pass'}</button><button class="btn o" data-act="hold" data-id="${esc(m.id)}">${m.state==='Đang giữ'?'Bỏ giữ':'Giữ'}</button><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn o" data-act="del" data-id="${esc(m.id)}">Xóa</button></div>`:`<button class="heart" data-heart="${esc(m.id)}" aria-label="Lưu món" aria-pressed="${db.saved.includes(m.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg></button>`}</article>`).join('')||`<div class="empty" style="grid-column:1/-1"><p>${ex||q?'Không có món nào khớp. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.':view==='da-luu'?'Bạn chưa lưu món nào. Bấm hình trái tim để lưu.':'Bạn chưa đăng món nào.'}</p>${ex||q?'<button class="btn" data-clear>Xóa bộ lọc</button>':'<a class="btn" href="#'+(view==='da-luu'?'kham-pha':'dang-do')+'">'+(view==='da-luu'?'Xem đồ đang pass':'Đăng món đầu tiên')+'</a>'}</div>`;
+ $('grid').innerHTML=r.map(m=>`<article class="card"><button class="open" data-open="${esc(m.id)}"><span class="pic">${pic(m)}${m.state?`<span class="state">${esc(m.state)}</span>`:''}<span class="price${m.max?' r':''}">${price(m)}</span></span><b>${esc(m.name)}</b><span class="small">${esc(m.area)}, ${ago(m.at).toLowerCase()}</span>${m.max&&m.state!=='Đã pass'?'<br><span class="nego">Thương lượng</span>':''}</button>${view==='cua-toi'?`${m.duyet==='cho'?'<p class="note">Chờ admin duyệt. Hiện chỉ mình bạn thấy món này.</p>':m.duyet==='tu_choi'?`<p class="note bad"><b>Bị từ chối${m.why?': '+esc(m.why):''}.</b> Sửa lại rồi lưu để gửi duyệt lần nữa.</p>`:''}<div class="own">${m.duyet!=='duyet'?'':`<button class="btn" data-act="sold" data-id="${esc(m.id)}">${m.state==='Đã pass'?'Mở lại':'Đã pass'}</button><button class="btn o" data-act="hold" data-id="${esc(m.id)}">${m.state==='Đang giữ'?'Bỏ giữ':'Giữ'}</button>`}<button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn o" data-act="del" data-id="${esc(m.id)}">Xóa</button></div>`:`<button class="heart" data-heart="${esc(m.id)}" aria-label="Lưu món" aria-pressed="${db.saved.includes(m.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg></button>`}</article>`).join('')||`<div class="empty" style="grid-column:1/-1"><p>${ex||q?'Không có món nào khớp. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.':view==='da-luu'?'Bạn chưa lưu món nào. Bấm hình trái tim để lưu.':'Bạn chưa đăng món nào.'}</p>${ex||q?'<button class="btn" data-clear>Xóa bộ lọc</button>':'<a class="btn" href="#'+(view==='da-luu'?'kham-pha':'dang-do')+'">'+(view==='da-luu'?'Xem đồ đang pass':'Đăng món đầu tiên')+'</a>'}</div>`;
 }
 function route(){
  const h=location.hash.slice(1);view=['da-luu','dang-do','cua-toi','tai-khoan','quan-tri'].includes(h)?h:'kham-pha';if(view==='quan-tri'&&ready&&me&&!me.admin)view='kham-pha';
@@ -253,7 +263,7 @@ $('form').onsubmit=async e=>{e.preventDefault();
   const row=toRow({art:'box',state:'',...old,name:v('name'),price:num('cost'),max:$('nego').checked?num('cost2'):0,cat:v('cat'),cond:v('cond'),area:v('area'),desc:v('desc'),who:v('who'),tel,photo});
   if(old)ok(await sb.from('mon_do').update(row).eq('id',old.id).select().single());
   else ok(await sb.from('mon_do').insert(row).select().single());
-  await load();resetForm();go(old?back:'cua-toi');toast(old?'Đã lưu thay đổi':'Đã đăng món');
+  await load();resetForm();go(old?back:'cua-toi');toast(me?.admin?(old?'Đã lưu thay đổi':'Đã đăng món'):old&&find(old.id)?.duyet==='duyet'?'Đã lưu thay đổi':'Đã gửi, món sẽ hiện sau khi admin duyệt');
  }catch(x){console.error(x);$('err').textContent='Chưa lưu được món. Kiểm tra mạng rồi bấm lại.';$('send').textContent=old?'Lưu thay đổi':'Đăng món'}
  $('send').disabled=false};
 function edit(m){back=view==='quan-tri'?view:'cua-toi';go('dang-do');setTimeout(()=>{editing=m.id;photo=m.photo||'';$('ft').textContent='Sửa món';$('send').textContent='Lưu thay đổi';$('name').value=m.name;$('cost').value=m.price.toLocaleString('vi-VN');$('nego').checked=!!m.max;$('cost2').value=m.max?m.max.toLocaleString('vi-VN'):'';nego();$('cat').value=m.cat;$('cond').value=m.cond;$('area').value=m.area;$('desc').value=m.desc;$('who').value=m.who;$('tel').value=m.tel;$('prev').innerHTML=pic(m)},60)}
@@ -277,16 +287,22 @@ $('aform').onsubmit=async e=>{e.preventDefault();
  }catch(x){console.error(x);$('aerr').textContent=loadErr||'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'}
  $('asend').disabled=$('amode').disabled=false};
 $('logout').onclick=async()=>{$('logout').disabled=true;
- try{ok(await sb.rpc('dang_xuat'));const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;uid='';me=null;resetForm();account();await load();go('kham-pha');toast('Đã đăng xuất')}
+ try{ok(await sb.rpc('dang_xuat'));const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;uid='';me=null;resetForm();account();badge();await load();go('kham-pha');toast('Đã đăng xuất')}
  catch(x){console.error(x);toast('Chưa đăng xuất được. Kiểm tra mạng rồi thử lại.')}
  $('logout').disabled=false};
 
 // ===== 7. Quản trị =====
+let tab='cho';
+const setOk=async(m,row)=>{ok(await sb.from('mon_do').update(row).eq('id',m.id).select().single());await load()};
+function badge(){const n=me?.admin?db.items.filter(m=>m.duyet==='cho').length:0;document.querySelectorAll('.n').forEach(x=>{x.textContent=n;x.hidden=!n})}
 function admin(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===tab));$('a-cho').hidden=tab!=='cho';$('a-all').hidden=tab!=='all';
+ const w=db.items.filter(m=>m.duyet==='cho').sort((a,b)=>a.at-b.at);
+ $('a-cho').innerHTML=loadErr?`<p class="small">${esc(loadErr)}</p>`:w.length?`<div class="queue">${w.map(m=>`<article class="rev"><span class="pic">${pic(m)}<span class="price${m.max?' r':''}">${price(m)}</span></span><div><h3>${esc(m.name)}</h3><p class="small">${esc(m.cat)}, ${esc(m.cond.toLowerCase())}. ${esc(m.area)}. ${ago(m.at)}.</p><p>${esc(m.desc||'Không có mô tả.')}</p><p class="small">${esc(m.who)}${m.tel?', Zalo '+esc(m.tel):''}</p><div class="own"><button class="btn" data-act="ok" data-id="${esc(m.id)}">Duyệt</button><button class="btn d" data-act="no" data-id="${esc(m.id)}">Từ chối</button></div></div></article>`).join('')}</div>`:'<div class="empty"><p>Không có bài nào chờ duyệt.</p></div>';
  const q=plain($('aq').value.trim()),s=$('as').value;
  const r=db.items.filter(m=>(s==='*'||m.state===s)&&(!q||plain([m.name,m.who,m.tel].join(' ')).includes(q)));
  $('acount').textContent=loadErr||r.length+' món';
- $('rows').innerHTML=r.map(m=>`<div class="row"><button class="open" data-open="${esc(m.id)}" aria-label="Xem ${esc(m.name)}"><span class="pic">${pic(m)}</span></button><div><b>${esc(m.name)}</b><span class="small">${esc(m.who)}, ${ago(m.at).toLowerCase()}</span></div><strong>${price(m)}</strong><select data-state="${esc(m.id)}" aria-label="Trạng thái của ${esc(m.name)}">${[['','Đang bán'],['Đang giữ','Đang giữ'],['Đã pass','Đã pass']].map(([v,t])=>`<option value="${v}"${v===m.state?' selected':''}>${t}</option>`).join('')}</select><div class="own"><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn d" data-act="kill" data-id="${esc(m.id)}">Xóa</button></div></div>`).join('')||'<p>Không có món nào khớp.</p>';
+ $('rows').innerHTML=r.map(m=>`<div class="row"><button class="open" data-open="${esc(m.id)}" aria-label="Xem ${esc(m.name)}"><span class="pic">${pic(m)}</span></button><div><b>${esc(m.name)}</b><span class="small">${esc(m.who)}, ${ago(m.at).toLowerCase()}</span>${m.duyet==='cho'?'<span class="tag">Chờ duyệt</span>':m.duyet==='tu_choi'?'<span class="tag bad">Đã từ chối</span>':''}</div><strong>${price(m)}</strong><select data-state="${esc(m.id)}" aria-label="Trạng thái của ${esc(m.name)}">${[['','Đang bán'],['Đang giữ','Đang giữ'],['Đã pass','Đã pass']].map(([v,t])=>`<option value="${v}"${v===m.state?' selected':''}>${t}</option>`).join('')}</select><div class="own">${m.duyet==='duyet'?'':`<button class="btn" data-act="ok" data-id="${esc(m.id)}">Duyệt</button>`}<button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn d" data-act="kill" data-id="${esc(m.id)}">Xóa</button></div></div>`).join('')||'<p>Không có món nào khớp.</p>';
 }
 $('aq').oninput=$('as').onchange=admin;
 $('rows').onchange=async e=>{const t=e.target,id=t.dataset.state;if(!id)return;t.disabled=true;
@@ -297,6 +313,11 @@ function kill(m){$('cfmp').textContent=`"${m.name}" của ${m.who} sẽ bị xó
   try{ok(await sb.from('mon_do').delete().eq('id',m.id).select().single());$('cfm').close();await load();toast('Đã xóa món')}
   catch(x){console.error(x);$('cfm').close();toast('Chưa xóa được. Kiểm tra mạng rồi thử lại.')}
   $('cfmy').disabled=false}}
+function reject(m){$('rejp').textContent=`"${m.name}" của ${m.who} sẽ không hiện cho người khác.`;$('rejf').reset();$('rej').showModal();
+ $('rejf').onsubmit=async e=>{e.preventDefault();$('rej').close();
+  try{await setOk(m,{duyet:'tu_choi',ly_do:$('rejv').value});toast('Đã từ chối bài')}catch(x){console.error(x);toast('Chưa từ chối được. Kiểm tra mạng rồi thử lại.')}}}
+$('rejn').onclick=()=>$('rej').close();
+$('atabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;admin()}};
 $('cfmn').onclick=()=>$('cfm').close();
 
 // ===== 8. Sự kiện =====
@@ -309,6 +330,8 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-open
   try{
    if(d.act==='edit')edit(m);
    else if(d.act==='kill')kill(m);
+   else if(d.act==='no')reject(m);
+   else if(d.act==='ok'){t.disabled=true;try{await setOk(m,{duyet:'duyet',ly_do:''});toast('Đã duyệt, món đã hiện công khai')}finally{t.disabled=false}}
    else if(st)await setState(m,m.state===st?'':st);
    else{ok(await sb.from('mon_do').delete().eq('id',m.id).select().single());await load();
     toast('Đã xóa món',async()=>{const {error}=await sb.from('mon_do').insert({id:m.id,tao_luc:new Date(m.at).toISOString(),...toRow(m)});await load();if(error)toast('Không hoàn tác được')})}
