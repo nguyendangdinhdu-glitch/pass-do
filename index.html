@@ -13,7 +13,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--field)}
 :focus-visible{outline:3px solid var(--tag);outline-offset:2px}
 [hidden]{display:none!important}
-.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.wrap{max-width:1600px;margin:auto;padding-inline:clamp(16px,4vw,48px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:600;text-decoration:none}
 .btn.y{background:var(--tag);color:#21143f}.btn.o{background:none;color:var(--link);box-shadow:inset 0 0 0 1.5px var(--line)}
 .small{font-size:14px;color:var(--soft)}
@@ -55,7 +55,7 @@ main{padding-top:18px}
 .filt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 14px;max-width:640px}
 .filt select{padding-inline:8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:22px 16px;margin-top:14px}
-@media(max-width:559px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.filt select{font-size:16px;padding-inline:4px}}
+@media(min-width:1200px){.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}}@media(max-width:559px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.filt select{font-size:16px;padding-inline:4px}}
 .card{position:relative}
 .open{display:block;width:100%;padding:0;border:0;background:none;text-align:start}
 .pic{display:block;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
