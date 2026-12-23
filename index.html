@@ -110,39 +110,18 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}#cl
 </section>
 
 <style>
-.ahead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
-.tiles{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;margin:18px 0 12px}
-.tile,.panel{border:1.5px solid var(--line);border-radius:16px;background:var(--field);padding:18px}
-.tile{display:grid;align-content:space-between;gap:10px}.tile strong{font-size:25px;line-height:1.1;font-weight:800;overflow-wrap:anywhere}
-.tile.main{background:var(--brand);border-color:var(--brand);color:#fff}.tile.main .small{color:#e3d9ff}.tile.main strong{font-size:38px;color:var(--tag)}
-.panels{display:grid;grid-template-columns:1.6fr 1fr;gap:12px;margin-bottom:34px}
-.panel h3{font-size:17px;line-height:1.3;font-weight:600}
-.cols{display:grid;grid-template-columns:repeat(6,1fr);height:210px;margin-top:14px;border-bottom:1.5px solid var(--line)}
-.col{position:relative;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px;border-radius:8px 8px 0 0;font-size:13px;font-weight:600}
-.col i{display:block;width:min(24px,60%);border-radius:4px 4px 0 0;background:var(--link)}
-.col:hover,.col:focus-visible{background:color-mix(in srgb,var(--link) 10%,transparent)}
-.col em{position:absolute;bottom:calc(100% - 26px);z-index:2;display:none;width:max-content;padding:6px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-style:normal;text-align:center;pointer-events:none}
-.col:hover em,.col:focus em{display:block}.col:first-child em{left:0}.col:last-child em{right:0}
-.months{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;padding-top:6px}
-.bars{display:grid;gap:14px;margin-top:16px}.bars div{display:grid;grid-template-columns:1fr auto;gap:5px 12px}.bars b{font-weight:600}
-.bars i{grid-column:1/-1;height:10px;min-width:2px;border-radius:0 4px 4px 0;background:var(--link)}
-.panel details{margin-top:12px}.panel summary{cursor:pointer;padding-block:6px;color:var(--link);font-weight:600;font-size:14px}
-.panel table{width:100%;border-collapse:collapse;font-size:14px}.panel :is(th,td){padding:6px 0;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}.panel :is(th,td):first-child{text-align:left}
 .afilt{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px;max-width:640px;margin:14px 0 10px}
 .rows{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--field)}
 .row{display:grid;grid-template-columns:72px minmax(0,1fr) 120px 140px auto;align-items:center;gap:14px;padding:12px 14px}.row+.row{border-top:1.5px solid var(--line)}
 .row .pic{border-radius:8px}.row b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.row strong{max-width:120px;text-align:right;font-variant-numeric:tabular-nums}
 .row .own{margin:0;flex-wrap:nowrap}.row .open{border-radius:8px}.btn.d{background:none;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.d:hover{background:#c4202f;color:#fff}
 .rows>p{padding:28px 18px}
-#cfm,#deal{width:min(420px,calc(100% - 32px));margin:auto;border-radius:16px;padding:22px}#cfm .own{margin-top:18px;justify-content:flex-end}
-@media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.tile.main{grid-column:1/-1}.panels{grid-template-columns:1fr}
-.row{grid-template-columns:72px minmax(0,1fr) auto}.row select{grid-column:1/3}.row .own{grid-column:3}}
-@media(max-width:559px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:14px}.tile strong{font-size:20px}.tile:last-child{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:baseline}.row{gap:10px;padding:12px}.afilt{grid-template-columns:minmax(0,1fr) 130px}}
+#cfm{width:min(420px,calc(100% - 32px));margin:auto;border-radius:16px;padding:22px}#cfm .own{margin-top:18px;justify-content:flex-end}
+@media(max-width:900px){.row{grid-template-columns:72px minmax(0,1fr) auto}.row select{grid-column:1/3}.row .own{grid-column:3}}
+@media(max-width:559px){.row{gap:10px;padding:12px}.afilt{grid-template-columns:minmax(0,1fr) 130px}}
 </style>
 <section id="v-admin" hidden>
-<div class="ahead"><h2>Quản trị</h2><p class="small">Doanh thu là tổng giá chốt của các món Đã pass.</p></div>
-<div id="stats"></div>
-<h2>Tất cả món</h2>
+<h2>Quản trị món đồ</h2>
 <div class="afilt"><input id="aq" type="search" placeholder="Tìm tên món, người bán, số Zalo" aria-label="Tìm trong tất cả món"><select id="as" aria-label="Lọc trạng thái"><option value="*">Mọi trạng thái</option><option value="">Đang bán</option><option>Đang giữ</option><option>Đã pass</option></select></div>
 <p class="small" id="acount" aria-live="polite" style="margin-bottom:8px"></p>
 <div class="rows" id="rows"></div>
@@ -164,7 +143,6 @@ dialog::backdrop{background:#150f2bb3}
 </style>
 <dialog id="dlg" aria-label="Chi tiết món"><button id="x" aria-label="Đóng">×</button><div class="det" id="det"></div></dialog>
 <dialog id="cfm" aria-labelledby="cfmt"><h3 id="cfmt">Xóa món này?</h3><p id="cfmp" style="margin-top:8px"></p><div class="own"><button class="btn o" id="cfmn">Giữ lại</button><button class="btn d" id="cfmy">Xóa vĩnh viễn</button></div></dialog>
-<dialog id="deal" aria-labelledby="dealt"><form id="dealf" novalidate style="margin:0"><h3 id="dealt">Bạn chốt giá bao nhiêu?</h3><p class="small" id="dealp"></p><label>Giá bán thật (đồng)<input id="dealv" inputmode="numeric"></label><p id="deale" role="alert" class="small" style="color:var(--red)"></p><div class="own" style="margin:0;justify-content:flex-end"><button class="btn o" type="button" id="dealn">Hủy</button><button class="btn">Đã pass</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -177,19 +155,19 @@ const SUPABASE_URL='https://fzmujsdzzskunexxouhv.supabase.co';
 const SUPABASE_KEY='sb_publishable_kBkrgYoV30xgdhrLzH9HMg_3sqE_ap4'; // khóa công khai, không dán khóa secret vào đây
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
 const KEY='passdo-saved';
-let uid='',me=null,st=null,ready=false,loadErr='',db={items:[],saved:[]};
+let uid='',me=null,ready=false,loadErr='',db={items:[],saved:[]};
 try{db.saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db.saved))}catch{}};
 // Đổi qua lại giữa cột trong bảng mon_do và dữ liệu trên màn hình
-const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,max:r.gia_max||0,final:r.gia_chot,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),owner:r.tai_khoan_id,mine:!!me&&r.tai_khoan_id===me.id});
-const toRow=m=>({ten:m.name,loai:m.cat,gia:m.price,gia_max:m.max||null,gia_chot:m.final??null,tinh_trang:m.cond,khu_vuc:m.area,mo_ta:m.desc,nguoi_ban:m.who,zalo:m.tel,anh_url:m.photo||'',hinh_mau:m.art,trang_thai:m.state});
+const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,max:r.gia_max||0,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),mine:!!me&&r.tai_khoan_id===me.id});
+const toRow=m=>({ten:m.name,loai:m.cat,gia:m.price,gia_max:m.max||null,tinh_trang:m.cond,khu_vuc:m.area,mo_ta:m.desc,nguoi_ban:m.who,zalo:m.tel,anh_url:m.photo||'',hinh_mau:m.art,trang_thai:m.state});
 const ok=({data,error})=>{if(error)throw error;return data};
 async function load(){
  const first=!ready;
  try{
   if(!sb)throw Error('Không tải được thư viện Supabase.');
   if(!uid){let {session}=ok(await sb.auth.getSession());if(!session)session=ok(await sb.auth.signInAnonymously()).session;me=ok(await sb.rpc('tai_khoan_hien_tai'));uid=session.user.id;account()}
-  db.items=ok(await sb.from('mon_do').select('*').order('tao_luc',{ascending:false}).limit(me?.admin?1000:200)).map(fromRow);if(me?.admin)st=ok(await sb.rpc('thong_ke'));loadErr='';
+  db.items=ok(await sb.from('mon_do').select('*').order('tao_luc',{ascending:false}).limit(me?.admin?1000:200)).map(fromRow);loadErr='';
  }catch(e){console.error(e);loadErr=/anonymous/i.test(e.message)?'Chưa bật đăng nhập ẩn danh trong Supabase.':e.code==='PGRST202'?'Chưa có phần tài khoản. Hãy chạy file tai-khoan.sql trong Supabase.':/mon_do/.test(e.message)?'Chưa có bảng mon_do. Hãy chạy file tao-bang.sql trong Supabase.':'Không tải được dữ liệu. Kiểm tra mạng rồi thử lại.'}
  ready=true;if(first)route();else if(!$('v-list').hidden)list();else if(!$('v-admin').hidden)admin();
 }
@@ -213,7 +191,7 @@ box:['#d9d0ee','<path d="m100 40 56 24v48l-56 24-56-24V64z" fill="#b5703c"/><pat
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pic=m=>m.photo?`<img alt="" src="${esc(m.photo)}">`:(a=>`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-100-100h400v400h-400z" fill="${a[0]}"/>${a[1]}</svg>`)(ART[m.art]||ART.box);
 const money=n=>n?n.toLocaleString('vi-VN')+'đ':'Tặng';
-const price=m=>m.state==='Đã pass'&&m.final!=null?money(m.final):m.max?m.price.toLocaleString('vi-VN')+' - '+money(m.max):money(m.price);
+const price=m=>m.max?m.price.toLocaleString('vi-VN')+' - '+money(m.max):money(m.price);
 const ago=t=>{const h=(Date.now()-t)/36e5;return h<1?'Vừa đăng':h<24?Math.floor(h)+' giờ trước':Math.floor(h/24)+' ngày trước'};
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 
@@ -259,7 +237,7 @@ $('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))
 function resetForm(){$('form').reset();nego();editing=null;photo='';$('prev').innerHTML='';$('err').textContent='';$('ft').textContent='Đăng món muốn pass';$('send').textContent='Đăng món'}
 $('cancel').onclick=()=>{const e=editing;resetForm();go(e?back:'kham-pha')};
 const num=i=>+$(i).value.replace(/\D/g,'');
-for(const i of['cost','cost2','dealv'])$(i).oninput=()=>{const d=$(i).value.replace(/\D/g,'').slice(0,9);$(i).value=d?(+d).toLocaleString('vi-VN'):''};
+for(const i of['cost','cost2'])$(i).oninput=()=>{const d=$(i).value.replace(/\D/g,'').slice(0,9);$(i).value=d?(+d).toLocaleString('vi-VN'):''};
 function nego(){const n=$('nego').checked;$('c2').hidden=!n;$('cl').textContent=n?'Giá thấp nhất (đồng)':'Giá (đồng), để 0 nếu tặng'}
 $('nego').onchange=nego;
 $('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.src=u;
@@ -280,13 +258,7 @@ $('form').onsubmit=async e=>{e.preventDefault();
  $('send').disabled=false};
 function edit(m){back=view==='quan-tri'?view:'cua-toi';go('dang-do');setTimeout(()=>{editing=m.id;photo=m.photo||'';$('ft').textContent='Sửa món';$('send').textContent='Lưu thay đổi';$('name').value=m.name;$('cost').value=m.price.toLocaleString('vi-VN');$('nego').checked=!!m.max;$('cost2').value=m.max?m.max.toLocaleString('vi-VN'):'';nego();$('cat').value=m.cat;$('cond').value=m.cond;$('area').value=m.area;$('desc').value=m.desc;$('who').value=m.who;$('tel').value=m.tel;$('prev').innerHTML=pic(m)},60)}
 
-// Đổi trạng thái. Món có khoảng giá thì hỏi giá chốt khi đã pass. Trả về false nếu người dùng hủy.
-const deal=m=>new Promise(res=>{let v=null;$('dealp').textContent=`"${m.name}" đang rao ${price(m)}. Giá chốt được tính vào doanh thu.`;$('dealv').value='';$('deale').textContent='';
- $('dealf').onsubmit=e=>{e.preventDefault();if(!$('dealv').value){$('deale').textContent='Bạn chưa nhập giá chốt.';$('dealv').focus();return}v=num('dealv');$('deal').close()};
- $('dealn').onclick=()=>$('deal').close();$('deal').onclose=()=>res(v);$('deal').showModal();$('dealv').focus()});
-async function setState(m,s){const row={trang_thai:s};
- if(s==='Đã pass'&&m.max){const v=await deal(m);if(v===null)return false;row.gia_chot=v}
- ok(await sb.from('mon_do').update(row).eq('id',m.id).select().single());await load();return true}
+const setState=async(m,s)=>{ok(await sb.from('mon_do').update({trang_thai:s}).eq('id',m.id).select().single());await load()};
 
 // ===== 6. Tài khoản =====
 let signup=false;
@@ -305,31 +277,21 @@ $('aform').onsubmit=async e=>{e.preventDefault();
  }catch(x){console.error(x);$('aerr').textContent=loadErr||'Chưa kết nối được. Kiểm tra mạng rồi thử lại.'}
  $('asend').disabled=$('amode').disabled=false};
 $('logout').onclick=async()=>{$('logout').disabled=true;
- try{ok(await sb.rpc('dang_xuat'));const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;uid='';me=st=null;resetForm();account();await load();go('kham-pha');toast('Đã đăng xuất')}
+ try{ok(await sb.rpc('dang_xuat'));const {error}=await sb.auth.signOut({scope:'local'});if(error)throw error;uid='';me=null;resetForm();account();await load();go('kham-pha');toast('Đã đăng xuất')}
  catch(x){console.error(x);toast('Chưa đăng xuất được. Kiểm tra mạng rồi thử lại.')}
  $('logout').disabled=false};
 
 // ===== 7. Quản trị =====
-const short=n=>n>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+'tr':n>=1e3?Math.round(n/1e3)+'k':n+'đ',vnd=n=>n.toLocaleString('vi-VN')+'đ';
 function admin(){
- if(!st){$('stats').innerHTML=`<p class="small" style="margin:18px 0">${esc(loadErr||'Đang tải…')}</p>`;$('rows').innerHTML='';return}
- const now=st.thang[5],top=Math.max(...st.thang.map(x=>x.tien)),lm=Math.max(1,...st.loai.map(x=>x.tien)),tile=(k,v,n,c='')=>`<div class="tile ${c}"><span class="small">${k}</span><strong>${v}</strong><span class="small">${n}</span></div>`;
- $('stats').innerHTML=`<div class="tiles">${tile('Tổng doanh thu',vnd(st.tong),st.so_pass+' món đã pass','main')}${tile('Tháng này',vnd(now.tien),now.so+' món')}${tile('Đang rao, tính giá thấp nhất',vnd(st.dang_ban),st.so_dang+' món')}${tile('Tài khoản',st.tai_khoan.length,'người dùng')}</div>
-<div class="panels"><div class="panel"><h3>Doanh thu 6 tháng gần đây</h3>${top?`<div class="cols">${st.thang.map((x,i)=>`<div class="col" tabindex="0" role="img" aria-label="Tháng ${x.t}: ${vnd(x.tien)}, ${x.so} món"><em>${vnd(x.tien)}<br>${x.so} món</em>${x.tien&&(x.tien===top||i===5)?`<span>${short(x.tien)}</span>`:''}<i style="height:${x.tien/top*150}px"></i></div>`).join('')}</div><div class="months small">${st.thang.map(x=>`<span>T${+x.t.slice(0,2)}</span>`).join('')}</div>
-<details><summary>Xem dạng bảng</summary><table><tr><th>Tháng</th><th>Số món</th><th>Doanh thu</th></tr>${st.thang.map(x=>`<tr><td>${x.t}</td><td>${x.so}</td><td>${vnd(x.tien)}</td></tr>`).join('')}</table></details>`:'<p class="small" style="margin-top:12px">Chưa có doanh thu. Đổi trạng thái một món sang Đã pass ở danh sách bên dưới để bắt đầu tính.</p>'}</div>
-<div class="panel"><h3>Theo loại đồ</h3>${st.loai.length?`<div class="bars">${st.loai.map(x=>`<div><b>${esc(x.ten)}</b><span>${vnd(x.tien)} <span class="small">(${x.so} món)</span></span><i style="width:${x.tien/lm*100}%"></i></div>`).join('')}</div>`:'<p class="small" style="margin-top:12px">Chưa có món nào được pass.</p>'}</div></div>`;
- rows();
+ const q=plain($('aq').value.trim()),s=$('as').value;
+ const r=db.items.filter(m=>(s==='*'||m.state===s)&&(!q||plain([m.name,m.who,m.tel].join(' ')).includes(q)));
+ $('acount').textContent=loadErr||r.length+' món';
+ $('rows').innerHTML=r.map(m=>`<div class="row"><button class="open" data-open="${esc(m.id)}" aria-label="Xem ${esc(m.name)}"><span class="pic">${pic(m)}</span></button><div><b>${esc(m.name)}</b><span class="small">${esc(m.who)}, ${ago(m.at).toLowerCase()}</span></div><strong>${price(m)}</strong><select data-state="${esc(m.id)}" aria-label="Trạng thái của ${esc(m.name)}">${[['','Đang bán'],['Đang giữ','Đang giữ'],['Đã pass','Đã pass']].map(([v,t])=>`<option value="${v}"${v===m.state?' selected':''}>${t}</option>`).join('')}</select><div class="own"><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn d" data-act="kill" data-id="${esc(m.id)}">Xóa</button></div></div>`).join('')||'<p>Không có món nào khớp.</p>';
 }
-function rows(){
- const q=plain($('aq').value.trim()),s=$('as').value,ten=Object.fromEntries(st.tai_khoan.map(x=>[x.id,x.ten]));
- const r=db.items.filter(m=>(s==='*'||m.state===s)&&(!q||plain([m.name,m.who,m.tel,ten[m.owner]||''].join(' ')).includes(q)));
- $('acount').textContent=loadErr||r.length+' món'+(st.so_mon>db.items.length?`, đang hiện ${db.items.length} món mới nhất trong ${st.so_mon}`:'');
- $('rows').innerHTML=r.map(m=>`<div class="row"><button class="open" data-open="${esc(m.id)}" aria-label="Xem ${esc(m.name)}"><span class="pic">${pic(m)}</span></button><div><b>${esc(m.name)}</b><span class="small">${esc(m.who)}${ten[m.owner]?' (@'+esc(ten[m.owner])+')':''}, ${ago(m.at).toLowerCase()}</span></div><strong>${price(m)}</strong><select data-state="${esc(m.id)}" aria-label="Trạng thái của ${esc(m.name)}">${[['','Đang bán'],['Đang giữ','Đang giữ'],['Đã pass','Đã pass']].map(([v,t])=>`<option value="${v}"${v===m.state?' selected':''}>${t}</option>`).join('')}</select><div class="own"><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn d" data-act="kill" data-id="${esc(m.id)}">Xóa</button></div></div>`).join('')||'<p>Không có món nào khớp.</p>';
-}
-$('aq').oninput=$('as').onchange=()=>{if(st)rows()};
+$('aq').oninput=$('as').onchange=admin;
 $('rows').onchange=async e=>{const t=e.target,id=t.dataset.state;if(!id)return;t.disabled=true;
- try{if(await setState(find(id),t.value))toast('Đã đổi trạng thái');else rows()}
- catch(x){console.error(x);rows();toast('Chưa đổi được. Kiểm tra mạng rồi thử lại.')}};
+ try{await setState(find(id),t.value);toast('Đã đổi trạng thái')}
+ catch(x){console.error(x);admin();toast('Chưa đổi được. Kiểm tra mạng rồi thử lại.')}};
 function kill(m){$('cfmp').textContent=`"${m.name}" của ${m.who} sẽ bị xóa và không khôi phục được.`;$('cfm').showModal();
  $('cfmy').onclick=async()=>{$('cfmy').disabled=true;
   try{ok(await sb.from('mon_do').delete().eq('id',m.id).select().single());$('cfm').close();await load();toast('Đã xóa món')}
