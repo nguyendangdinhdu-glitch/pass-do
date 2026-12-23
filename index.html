@@ -137,6 +137,12 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}#cl
 <p class="small" id="acount" aria-live="polite" style="margin-bottom:8px"></p>
 <div class="rows" id="rows"></div></div>
 </section>
+<style>
+.donate{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:20px;max-width:680px;margin-top:44px;padding:18px;border:1.5px solid var(--line);border-radius:16px;background:var(--field)}
+.donate img{display:block;width:180px;height:auto;border-radius:10px;background:#fff}.donate h2{font-size:22px}.donate div{display:grid;gap:8px;justify-items:start}.donate p{overflow-wrap:anywhere}
+@media(max-width:559px){.donate{grid-template-columns:1fr;justify-items:center;text-align:center}.donate div{justify-items:center}.donate img{width:220px}}
+</style>
+<section class="donate" aria-labelledby="dnt"><img id="dnq" src="qr-test.svg" alt="Mã QR thử, chưa nhận tiền"><div><h2 id="dnt">Donate tùy tâm, hãy nuôi website và Claude</h2><p>Web miễn phí. Nếu thấy hữu ích, bạn có thể ủng hộ admin bao nhiêu cũng được.</p><p id="dni"><span class="tag" style="margin:0">Mã thử, chưa nhận tiền</span></p><button class="btn o" id="dnc" hidden>Chép số tài khoản</button></div></section>
 <p class="small" style="margin-top:36px;padding-top:14px;border-top:1.5px solid var(--line)">Bản demo: các món không có số Zalo là dữ liệu mẫu. Tên và số Zalo bạn nhập sẽ hiện cho mọi người dùng app. <button class="btn o" id="reset" style="margin-top:8px">Tải lại danh sách</button></p>
 </main>
 
@@ -166,6 +172,8 @@ const AREAS=['Cổng trường','Ký túc xá','Thư viện','Căng tin'];
 const SUPABASE_URL='https://fzmujsdzzskunexxouhv.supabase.co';
 const SUPABASE_KEY='sb_publishable_kBkrgYoV30xgdhrLzH9HMg_3sqE_ap4'; // khóa công khai, không dán khóa secret vào đây
 const sb=window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY);
+// Donate: điền đủ 3 dòng là web tự đổi mã thử thành VietQR. nganHang là mã trên vietqr.io, ví dụ 'vietcombank', 'mbbank', 'momo'.
+const DONATE={nganHang:'',stk:'',ten:''};
 const KEY='passdo-saved';
 let uid='',me=null,ready=false,loadErr='',db={items:[],saved:[]};
 try{db.saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
@@ -341,6 +349,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-open
 for(const i of['fp','fa','fs'])$(i).onchange=list;
 $('q').oninput=()=>{if($('v-list').hidden)go('kham-pha');else list()};
 $('reset').onclick=load;
+function donate({nganHang:b,stk,ten}){if(!b||!stk||!ten)return;
+ $('dnq').src=`https://img.vietqr.io/image/${encodeURIComponent(b)}-${encodeURIComponent(stk)}-qr_only.png?addInfo=${encodeURIComponent('Donate Pass Do')}&accountName=${encodeURIComponent(ten)}`;
+ $('dnq').alt=`Mã VietQR chuyển tiền cho ${ten}`;$('dni').innerHTML=`<b>${esc(ten)}</b><br>${esc(b)}, STK <b>${esc(stk)}</b>`;$('dnc').hidden=false;
+ $('dnc').onclick=async()=>{try{await navigator.clipboard.writeText(stk);toast('Đã chép số tài khoản')}catch{toast('Số tài khoản: '+stk)}}}
+donate(DONATE);
 addEventListener('hashchange',route);chips();route();
 load().then(()=>{if(uid)sb.channel('mon_do').on('postgres_changes',{event:'*',schema:'public',table:'mon_do'},load).subscribe()});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
