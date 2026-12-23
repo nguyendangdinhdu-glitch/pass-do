@@ -58,6 +58,7 @@ main{padding-top:18px}
 .pic{display:block;position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden}
 .pic svg,.pic img{display:block;width:100%;height:100%;object-fit:cover}
 .price{position:absolute;left:0;bottom:10px;padding:3px 14px 3px 10px;background:var(--tag);color:#21143f;font-weight:800;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 50%,calc(100% - 9px) 100%,0 100%)}
+.price.r{font-size:14px;padding-block:4px}.nego{display:inline-block;margin-top:5px;padding:2px 8px;border-radius:6px;font-size:13px;font-weight:600;color:var(--link);box-shadow:inset 0 0 0 1.5px var(--line)}
 .state{position:absolute;inset:0;display:grid;place-items:center;background:#21143fb8;color:#fff;font-weight:800;font-size:20px}
 .card b{display:block;margin-top:9px;line-height:1.35;font-weight:600}
 .heart{position:absolute;top:6px;right:6px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center}
@@ -78,7 +79,8 @@ main{padding-top:18px}
 
 <style>
 form{display:grid;gap:16px;max-width:680px;margin-top:18px}
-form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}
+form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}#cl{font-weight:600}
+.chk{grid-template-columns:auto 1fr!important;gap:12px!important;align-items:center;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;cursor:pointer}.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--brand)}.chk b{font-weight:600}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 #prev{width:180px}#prev:empty{display:none}#err,#aerr{color:var(--red);font-weight:600}#err:empty,#aerr:empty{display:none}
 </style>
@@ -87,7 +89,8 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}
 <form id="form" novalidate>
 <label>Ảnh món đồ<input id="photo" type="file" accept="image/*"></label><div class="pic" id="prev"></div>
 <label>Tên món<input id="name" maxlength="70" placeholder="Ví dụ: Quạt bàn Senko, chạy êm"></label>
-<div class="two"><label>Giá (đồng), để 0 nếu tặng<input id="cost" inputmode="numeric" placeholder="120.000"></label><label>Loại đồ<select id="cat"></select></label>
+<label class="chk"><input id="nego" type="checkbox"><span><b>Cho thương lượng</b><br><span class="small">Đặt khoảng giá để người mua chọn mức muốn trả.</span></span></label>
+<div class="two"><label><span id="cl">Giá (đồng), để 0 nếu tặng</span><input id="cost" inputmode="numeric" placeholder="120.000"></label><label id="c2" hidden>Giá cao nhất (đồng)<input id="cost2" inputmode="numeric" placeholder="150.000"></label><label>Loại đồ<select id="cat"></select></label>
 <label>Tình trạng<select id="cond"><option>Như mới</option><option>Còn tốt</option><option>Có trầy xước</option><option>Cần sửa nhẹ</option></select></label><label>Nơi nhận<select id="area"></select></label></div>
 <label>Mô tả<textarea id="desc" rows="4" maxlength="500" placeholder="Dùng bao lâu, có lỗi gì, khi nào lấy được"></textarea></label>
 <div class="two"><label>Tên bạn<input id="who" maxlength="40" autocomplete="name"></label><label>Số Zalo<input id="tel" inputmode="tel" maxlength="14" placeholder="10 số, bắt đầu bằng 0"></label></div>
@@ -128,16 +131,16 @@ form label{display:grid;gap:6px;font-weight:600}form label>*{font-weight:400}
 .afilt{display:grid;grid-template-columns:minmax(0,1fr) 170px;gap:8px;max-width:640px;margin:14px 0 10px}
 .rows{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;background:var(--field)}
 .row{display:grid;grid-template-columns:72px minmax(0,1fr) 120px 140px auto;align-items:center;gap:14px;padding:12px 14px}.row+.row{border-top:1.5px solid var(--line)}
-.row .pic{border-radius:8px}.row b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.row strong{text-align:right;font-variant-numeric:tabular-nums}
+.row .pic{border-radius:8px}.row b{display:block;font-weight:600;line-height:1.35;overflow-wrap:anywhere}.row strong{max-width:120px;text-align:right;font-variant-numeric:tabular-nums}
 .row .own{margin:0;flex-wrap:nowrap}.row .open{border-radius:8px}.btn.d{background:none;color:var(--red);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.d:hover{background:#c4202f;color:#fff}
 .rows>p{padding:28px 18px}
-#cfm{width:min(420px,calc(100% - 32px));margin:auto;border-radius:16px;padding:22px}#cfm .own{margin-top:18px;justify-content:flex-end}
+#cfm,#deal{width:min(420px,calc(100% - 32px));margin:auto;border-radius:16px;padding:22px}#cfm .own{margin-top:18px;justify-content:flex-end}
 @media(max-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}.tile.main{grid-column:1/-1}.panels{grid-template-columns:1fr}
 .row{grid-template-columns:72px minmax(0,1fr) auto}.row select{grid-column:1/3}.row .own{grid-column:3}}
 @media(max-width:559px){.tiles{grid-template-columns:1fr 1fr}.tile{padding:14px}.tile strong{font-size:20px}.tile:last-child{grid-column:1/-1;grid-template-columns:auto auto 1fr;align-items:baseline}.row{gap:10px;padding:12px}.afilt{grid-template-columns:minmax(0,1fr) 130px}}
 </style>
 <section id="v-admin" hidden>
-<div class="ahead"><h2>Quản trị</h2><p class="small">Doanh thu là tổng giá các món đã đánh dấu Đã pass.</p></div>
+<div class="ahead"><h2>Quản trị</h2><p class="small">Doanh thu là tổng giá chốt của các món Đã pass.</p></div>
 <div id="stats"></div>
 <h2>Tất cả món</h2>
 <div class="afilt"><input id="aq" type="search" placeholder="Tìm tên món, người bán, số Zalo" aria-label="Tìm trong tất cả món"><select id="as" aria-label="Lọc trạng thái"><option value="*">Mọi trạng thái</option><option value="">Đang bán</option><option>Đang giữ</option><option>Đã pass</option></select></div>
@@ -153,6 +156,7 @@ dialog::backdrop{background:#150f2bb3}
 .det{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
 .det .pic{border-radius:0;height:100%;width:100%}.info{padding:20px;display:grid;gap:12px;align-content:start}
 .info .cost{font-size:30px;font-weight:800;line-height:1.1}.info p{overflow-wrap:anywhere;white-space:pre-line}
+.offer{display:grid;gap:4px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field)}.offer label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-weight:600}.offer output{font-size:22px;font-weight:800;color:var(--link)}.offer input{min-height:44px;padding:0;border:0;background:none;accent-color:var(--link);cursor:pointer}.offer div{display:flex;justify-content:space-between}
 #x{position:absolute;top:10px;right:10px;z-index:1;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#21143f;font-size:24px;line-height:1}
 @media(max-width:700px){dialog{margin:auto 0 0;border-radius:16px 16px 0 0}}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100% - 32px);padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
@@ -160,6 +164,7 @@ dialog::backdrop{background:#150f2bb3}
 </style>
 <dialog id="dlg" aria-label="Chi tiết món"><button id="x" aria-label="Đóng">×</button><div class="det" id="det"></div></dialog>
 <dialog id="cfm" aria-labelledby="cfmt"><h3 id="cfmt">Xóa món này?</h3><p id="cfmp" style="margin-top:8px"></p><div class="own"><button class="btn o" id="cfmn">Giữ lại</button><button class="btn d" id="cfmy">Xóa vĩnh viễn</button></div></dialog>
+<dialog id="deal" aria-labelledby="dealt"><form id="dealf" novalidate style="margin:0"><h3 id="dealt">Bạn chốt giá bao nhiêu?</h3><p class="small" id="dealp"></p><label>Giá bán thật (đồng)<input id="dealv" inputmode="numeric"></label><p id="deale" role="alert" class="small" style="color:var(--red)"></p><div class="own" style="margin:0;justify-content:flex-end"><button class="btn o" type="button" id="dealn">Hủy</button><button class="btn">Đã pass</button></div></form></dialog>
 <div id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -176,8 +181,8 @@ let uid='',me=null,st=null,ready=false,loadErr='',db={items:[],saved:[]};
 try{db.saved=JSON.parse(localStorage.getItem(KEY))||[]}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db.saved))}catch{}};
 // Đổi qua lại giữa cột trong bảng mon_do và dữ liệu trên màn hình
-const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),owner:r.tai_khoan_id,mine:!!me&&r.tai_khoan_id===me.id});
-const toRow=m=>({ten:m.name,loai:m.cat,gia:m.price,tinh_trang:m.cond,khu_vuc:m.area,mo_ta:m.desc,nguoi_ban:m.who,zalo:m.tel,anh_url:m.photo||'',hinh_mau:m.art,trang_thai:m.state});
+const fromRow=r=>({id:r.id,name:r.ten,cat:r.loai,price:r.gia,max:r.gia_max||0,final:r.gia_chot,cond:r.tinh_trang,area:r.khu_vuc,desc:r.mo_ta,who:r.nguoi_ban,tel:r.zalo,photo:r.anh_url,art:r.hinh_mau,state:r.trang_thai,at:Date.parse(r.tao_luc),owner:r.tai_khoan_id,mine:!!me&&r.tai_khoan_id===me.id});
+const toRow=m=>({ten:m.name,loai:m.cat,gia:m.price,gia_max:m.max||null,gia_chot:m.final??null,tinh_trang:m.cond,khu_vuc:m.area,mo_ta:m.desc,nguoi_ban:m.who,zalo:m.tel,anh_url:m.photo||'',hinh_mau:m.art,trang_thai:m.state});
 const ok=({data,error})=>{if(error)throw error;return data};
 async function load(){
  const first=!ready;
@@ -208,6 +213,7 @@ box:['#d9d0ee','<path d="m100 40 56 24v48l-56 24-56-24V64z" fill="#b5703c"/><pat
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const pic=m=>m.photo?`<img alt="" src="${esc(m.photo)}">`:(a=>`<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-100-100h400v400h-400z" fill="${a[0]}"/>${a[1]}</svg>`)(ART[m.art]||ART.box);
 const money=n=>n?n.toLocaleString('vi-VN')+'đ':'Tặng';
+const price=m=>m.state==='Đã pass'&&m.final!=null?money(m.final):m.max?m.price.toLocaleString('vi-VN')+' - '+money(m.max):money(m.price);
 const ago=t=>{const h=(Date.now()-t)/36e5;return h<1?'Vừa đăng':h<24?Math.floor(h)+' giờ trước':Math.floor(h/24)+' ngày trước'};
 const plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 
@@ -224,9 +230,9 @@ function list(){
  let r=db.items.filter(m=>view==='cua-toi'?m.mine:view==='da-luu'?db.saved.includes(m.id):m.state!=='Đã pass');
  r=r.filter(m=>!q||plain(m.name+' '+m.desc+' '+m.cat).includes(q));
  if(ex)r=r.filter(m=>(!cat||m.cat===cat)&&(p===''||m.price<=+p)&&(!a||m.area===a));
- r.sort((x,y)=>ex&&s==='low'?x.price-y.price:ex&&s==='high'?y.price-x.price:y.at-x.at);
+ r.sort((x,y)=>ex&&s==='low'?x.price-y.price:ex&&s==='high'?(y.max||y.price)-(x.max||x.price):y.at-x.at);
  $('count').textContent=loadErr||r.length+' món';
- $('grid').innerHTML=r.map(m=>`<article class="card"><button class="open" data-open="${esc(m.id)}"><span class="pic">${pic(m)}${m.state?`<span class="state">${esc(m.state)}</span>`:''}<span class="price">${money(m.price)}</span></span><b>${esc(m.name)}</b><span class="small">${esc(m.area)}, ${ago(m.at).toLowerCase()}</span></button>${view==='cua-toi'?`<div class="own"><button class="btn" data-act="sold" data-id="${esc(m.id)}">${m.state==='Đã pass'?'Mở lại':'Đã pass'}</button><button class="btn o" data-act="hold" data-id="${esc(m.id)}">${m.state==='Đang giữ'?'Bỏ giữ':'Giữ'}</button><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn o" data-act="del" data-id="${esc(m.id)}">Xóa</button></div>`:`<button class="heart" data-heart="${esc(m.id)}" aria-label="Lưu món" aria-pressed="${db.saved.includes(m.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg></button>`}</article>`).join('')||`<div class="empty" style="grid-column:1/-1"><p>${ex||q?'Không có món nào khớp. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.':view==='da-luu'?'Bạn chưa lưu món nào. Bấm hình trái tim để lưu.':'Bạn chưa đăng món nào.'}</p>${ex||q?'<button class="btn" data-clear>Xóa bộ lọc</button>':'<a class="btn" href="#'+(view==='da-luu'?'kham-pha':'dang-do')+'">'+(view==='da-luu'?'Xem đồ đang pass':'Đăng món đầu tiên')+'</a>'}</div>`;
+ $('grid').innerHTML=r.map(m=>`<article class="card"><button class="open" data-open="${esc(m.id)}"><span class="pic">${pic(m)}${m.state?`<span class="state">${esc(m.state)}</span>`:''}<span class="price${m.max?' r':''}">${price(m)}</span></span><b>${esc(m.name)}</b><span class="small">${esc(m.area)}, ${ago(m.at).toLowerCase()}</span>${m.max&&m.state!=='Đã pass'?'<br><span class="nego">Thương lượng</span>':''}</button>${view==='cua-toi'?`<div class="own"><button class="btn" data-act="sold" data-id="${esc(m.id)}">${m.state==='Đã pass'?'Mở lại':'Đã pass'}</button><button class="btn o" data-act="hold" data-id="${esc(m.id)}">${m.state==='Đang giữ'?'Bỏ giữ':'Giữ'}</button><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn o" data-act="del" data-id="${esc(m.id)}">Xóa</button></div>`:`<button class="heart" data-heart="${esc(m.id)}" aria-label="Lưu món" aria-pressed="${db.saved.includes(m.id)}"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14.500 12 20 12 20z"/></svg></button>`}</article>`).join('')||`<div class="empty" style="grid-column:1/-1"><p>${ex||q?'Không có món nào khớp. Thử từ khóa ngắn hơn hoặc bỏ bớt bộ lọc.':view==='da-luu'?'Bạn chưa lưu món nào. Bấm hình trái tim để lưu.':'Bạn chưa đăng món nào.'}</p>${ex||q?'<button class="btn" data-clear>Xóa bộ lọc</button>':'<a class="btn" href="#'+(view==='da-luu'?'kham-pha':'dang-do')+'">'+(view==='da-luu'?'Xem đồ đang pass':'Đăng món đầu tiên')+'</a>'}</div>`;
 }
 function route(){
  const h=location.hash.slice(1);view=['da-luu','dang-do','cua-toi','tai-khoan','quan-tri'].includes(h)?h:'kham-pha';if(view==='quan-tri'&&ready&&me&&!me.admin)view='kham-pha';
@@ -240,34 +246,47 @@ const go=h=>location.hash==='#'+h?route():location.hash=h;
 
 // ===== 4. Chi tiết và liên hệ =====
 function detail(id){
- const m=find(id);if(!m)return;const msg=`Chào ${m.who}, mình thấy món "${m.name}" giá ${money(m.price)} trên Pass Đồ. Món này còn không bạn?`;
- $('det').innerHTML=`<div class="pic">${pic(m)}</div><div class="info"><p class="cost">${money(m.price)}</p><h3>${esc(m.name)}</h3><p class="small">${esc(m.cat)}, ${esc(m.cond.toLowerCase())}. Nhận tại ${esc(m.area)}. ${ago(m.at)}.</p><p>${esc(m.desc||'Người bán chưa viết mô tả.')}</p><p><b>${esc(m.who)}</b>${m.tel?', Zalo '+esc(m.tel):''}</p>${m.state?`<p><b>${esc(m.state)}</b></p>`:''}<label>Lời nhắn gửi người bán<textarea id="msg" rows="4">${esc(msg)}</textarea></label><button class="btn y" id="copy">Chép lời nhắn</button>${m.tel?`<a class="btn" target="_blank" rel="noopener" href="https://zalo.me/${esc(m.tel)}">Mở Zalo người bán</a>`:'<p class="small">Món mẫu nên không có số Zalo. Đăng một món với số của bạn để thử nút mở Zalo.</p>'}<p class="small">Gặp ở nơi đông người, xem đồ trước rồi mới trả tiền.</p></div>`;
+ const m=find(id);if(!m)return;const bid=m.max&&m.state!=='Đã pass',step=m.price%1000||m.max%1000?1:1000;let ask=bid?Math.round((m.price+m.max)/2/step)*step:0;
+ const msg=`Chào ${m.who}, mình thấy món "${m.name}" giá ${price(m)} trên Pass Đồ. `+(bid?`Mình trả ${money(ask)} được không bạn?`:'Món này còn không bạn?');
+ $('det').innerHTML=`<div class="pic">${pic(m)}</div><div class="info"><p class="cost">${price(m)}</p><h3>${esc(m.name)}</h3><p class="small">${esc(m.cat)}, ${esc(m.cond.toLowerCase())}. Nhận tại ${esc(m.area)}. ${ago(m.at)}.</p><p>${esc(m.desc||'Người bán chưa viết mô tả.')}</p><p><b>${esc(m.who)}</b>${m.tel?', Zalo '+esc(m.tel):''}</p>${m.state?`<p><b>${esc(m.state)}</b></p>`:''}${bid?`<div class="offer"><label for="bid">Bạn muốn trả<output id="bidv" for="bid">${money(ask)}</output></label><input id="bid" type="range" min="${m.price}" max="${m.max}" step="${step}" value="${ask}" aria-valuetext="${money(ask)}"><div class="small"><span>${money(m.price)}</span><span>${money(m.max)}</span></div></div>`:''}<label>Lời nhắn gửi người bán<textarea id="msg" rows="4">${esc(msg)}</textarea></label><button class="btn y" id="copy">Chép lời nhắn</button>${m.tel?`<a class="btn" target="_blank" rel="noopener" href="https://zalo.me/${esc(m.tel)}">Mở Zalo người bán</a>`:'<p class="small">Món mẫu nên không có số Zalo. Đăng một món với số của bạn để thử nút mở Zalo.</p>'}<p class="small">Gặp ở nơi đông người, xem đồ trước rồi mới trả tiền.</p></div>`;
  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').value);$('copy').textContent='Đã chép, dán vào Zalo'}catch{$('msg').select();$('copy').textContent='Giữ vào lời nhắn để chép'}};
+ if(bid)$('bid').oninput=()=>{const n=+$('bid').value;$('msg').value=$('msg').value.replace('trả '+money(ask),()=>'trả '+money(n));ask=n;$('bidv').textContent=money(n);$('bid').setAttribute('aria-valuetext',money(n))};
  $('dlg').showModal();
 }
 $('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 
 // ===== 5. Đăng và sửa món =====
-function resetForm(){$('form').reset();editing=null;photo='';$('prev').innerHTML='';$('err').textContent='';$('ft').textContent='Đăng món muốn pass';$('send').textContent='Đăng món'}
+function resetForm(){$('form').reset();nego();editing=null;photo='';$('prev').innerHTML='';$('err').textContent='';$('ft').textContent='Đăng món muốn pass';$('send').textContent='Đăng món'}
 $('cancel').onclick=()=>{const e=editing;resetForm();go(e?back:'kham-pha')};
-$('cost').oninput=()=>{const d=$('cost').value.replace(/\D/g,'').slice(0,9);$('cost').value=d?(+d).toLocaleString('vi-VN'):''};
+const num=i=>+$(i).value.replace(/\D/g,'');
+for(const i of['cost','cost2','dealv'])$(i).oninput=()=>{const d=$(i).value.replace(/\D/g,'').slice(0,9);$(i).value=d?(+d).toLocaleString('vi-VN'):''};
+function nego(){const n=$('nego').checked;$('c2').hidden=!n;$('cl').textContent=n?'Giá thấp nhất (đồng)':'Giá (đồng), để 0 nếu tặng'}
+$('nego').onchange=nego;
 $('photo').onchange=async()=>{const f=$('photo').files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image;i.src=u;
  try{await i.decode();const k=Math.min(1,720/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.72);$('prev').innerHTML=pic({photo});$('err').textContent=''}catch{$('err').textContent='Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG.'}URL.revokeObjectURL(u)};
 $('form').onsubmit=async e=>{e.preventDefault();
  const v=i=>$(i).value.trim(),tel=v('tel').replace(/\D/g,''),old=editing&&find(editing);
- const bad=!v('name')?['name','Bạn chưa nhập tên món.']:v('cost')===''?['cost','Bạn chưa nhập giá. Nhập 0 nếu muốn tặng.']:!v('who')?['who','Bạn chưa nhập tên của mình.']:!/^0\d{9}$/.test(tel)&&(tel||!old||old.mine)?['tel','Số Zalo cần đủ 10 số và bắt đầu bằng 0.']:0;
+ const bad=!v('name')?['name','Bạn chưa nhập tên món.']:v('cost')===''?['cost','Bạn chưa nhập giá. Nhập 0 nếu muốn tặng.']:$('nego').checked&&!num('cost')?['cost','Giá thấp nhất phải lớn hơn 0 khi cho thương lượng.']:$('nego').checked&&num('cost2')<=num('cost')?['cost2','Giá cao nhất phải lớn hơn giá thấp nhất.']:!v('who')?['who','Bạn chưa nhập tên của mình.']:!/^0\d{9}$/.test(tel)&&(tel||!old||old.mine)?['tel','Số Zalo cần đủ 10 số và bắt đầu bằng 0.']:0;
  if(bad){$('err').textContent=bad[1];$(bad[0]).focus();return}
  $('send').disabled=true;$('send').textContent='Đang lưu…';$('err').textContent='';
  try{
   if(!uid)throw Error('Chưa kết nối');
   if(photo.startsWith('data:'))photo=await upload(photo);
-  const row=toRow({art:'box',state:'',...old,name:v('name'),price:+v('cost').replace(/\D/g,''),cat:v('cat'),cond:v('cond'),area:v('area'),desc:v('desc'),who:v('who'),tel,photo});
+  const row=toRow({art:'box',state:'',...old,name:v('name'),price:num('cost'),max:$('nego').checked?num('cost2'):0,cat:v('cat'),cond:v('cond'),area:v('area'),desc:v('desc'),who:v('who'),tel,photo});
   if(old)ok(await sb.from('mon_do').update(row).eq('id',old.id).select().single());
   else ok(await sb.from('mon_do').insert(row).select().single());
   await load();resetForm();go(old?back:'cua-toi');toast(old?'Đã lưu thay đổi':'Đã đăng món');
  }catch(x){console.error(x);$('err').textContent='Chưa lưu được món. Kiểm tra mạng rồi bấm lại.';$('send').textContent=old?'Lưu thay đổi':'Đăng món'}
  $('send').disabled=false};
-function edit(m){back=view==='quan-tri'?view:'cua-toi';go('dang-do');setTimeout(()=>{editing=m.id;photo=m.photo||'';$('ft').textContent='Sửa món';$('send').textContent='Lưu thay đổi';$('name').value=m.name;$('cost').value=m.price.toLocaleString('vi-VN');$('cat').value=m.cat;$('cond').value=m.cond;$('area').value=m.area;$('desc').value=m.desc;$('who').value=m.who;$('tel').value=m.tel;$('prev').innerHTML=pic(m)},60)}
+function edit(m){back=view==='quan-tri'?view:'cua-toi';go('dang-do');setTimeout(()=>{editing=m.id;photo=m.photo||'';$('ft').textContent='Sửa món';$('send').textContent='Lưu thay đổi';$('name').value=m.name;$('cost').value=m.price.toLocaleString('vi-VN');$('nego').checked=!!m.max;$('cost2').value=m.max?m.max.toLocaleString('vi-VN'):'';nego();$('cat').value=m.cat;$('cond').value=m.cond;$('area').value=m.area;$('desc').value=m.desc;$('who').value=m.who;$('tel').value=m.tel;$('prev').innerHTML=pic(m)},60)}
+
+// Đổi trạng thái. Món có khoảng giá thì hỏi giá chốt khi đã pass. Trả về false nếu người dùng hủy.
+const deal=m=>new Promise(res=>{let v=null;$('dealp').textContent=`"${m.name}" đang rao ${price(m)}. Giá chốt được tính vào doanh thu.`;$('dealv').value='';$('deale').textContent='';
+ $('dealf').onsubmit=e=>{e.preventDefault();if(!$('dealv').value){$('deale').textContent='Bạn chưa nhập giá chốt.';$('dealv').focus();return}v=num('dealv');$('deal').close()};
+ $('dealn').onclick=()=>$('deal').close();$('deal').onclose=()=>res(v);$('deal').showModal();$('dealv').focus()});
+async function setState(m,s){const row={trang_thai:s};
+ if(s==='Đã pass'&&m.max){const v=await deal(m);if(v===null)return false;row.gia_chot=v}
+ ok(await sb.from('mon_do').update(row).eq('id',m.id).select().single());await load();return true}
 
 // ===== 6. Tài khoản =====
 let signup=false;
@@ -295,7 +314,7 @@ const short=n=>n>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+
 function admin(){
  if(!st){$('stats').innerHTML=`<p class="small" style="margin:18px 0">${esc(loadErr||'Đang tải…')}</p>`;$('rows').innerHTML='';return}
  const now=st.thang[5],top=Math.max(...st.thang.map(x=>x.tien)),lm=Math.max(1,...st.loai.map(x=>x.tien)),tile=(k,v,n,c='')=>`<div class="tile ${c}"><span class="small">${k}</span><strong>${v}</strong><span class="small">${n}</span></div>`;
- $('stats').innerHTML=`<div class="tiles">${tile('Tổng doanh thu',vnd(st.tong),st.so_pass+' món đã pass','main')}${tile('Tháng này',vnd(now.tien),now.so+' món')}${tile('Đang rao',vnd(st.dang_ban),st.so_dang+' món')}${tile('Tài khoản',st.tai_khoan.length,'người dùng')}</div>
+ $('stats').innerHTML=`<div class="tiles">${tile('Tổng doanh thu',vnd(st.tong),st.so_pass+' món đã pass','main')}${tile('Tháng này',vnd(now.tien),now.so+' món')}${tile('Đang rao, tính giá thấp nhất',vnd(st.dang_ban),st.so_dang+' món')}${tile('Tài khoản',st.tai_khoan.length,'người dùng')}</div>
 <div class="panels"><div class="panel"><h3>Doanh thu 6 tháng gần đây</h3>${top?`<div class="cols">${st.thang.map((x,i)=>`<div class="col" tabindex="0" role="img" aria-label="Tháng ${x.t}: ${vnd(x.tien)}, ${x.so} món"><em>${vnd(x.tien)}<br>${x.so} món</em>${x.tien&&(x.tien===top||i===5)?`<span>${short(x.tien)}</span>`:''}<i style="height:${x.tien/top*150}px"></i></div>`).join('')}</div><div class="months small">${st.thang.map(x=>`<span>T${+x.t.slice(0,2)}</span>`).join('')}</div>
 <details><summary>Xem dạng bảng</summary><table><tr><th>Tháng</th><th>Số món</th><th>Doanh thu</th></tr>${st.thang.map(x=>`<tr><td>${x.t}</td><td>${x.so}</td><td>${vnd(x.tien)}</td></tr>`).join('')}</table></details>`:'<p class="small" style="margin-top:12px">Chưa có doanh thu. Đổi trạng thái một món sang Đã pass ở danh sách bên dưới để bắt đầu tính.</p>'}</div>
 <div class="panel"><h3>Theo loại đồ</h3>${st.loai.length?`<div class="bars">${st.loai.map(x=>`<div><b>${esc(x.ten)}</b><span>${vnd(x.tien)} <span class="small">(${x.so} món)</span></span><i style="width:${x.tien/lm*100}%"></i></div>`).join('')}</div>`:'<p class="small" style="margin-top:12px">Chưa có món nào được pass.</p>'}</div></div>`;
@@ -305,11 +324,11 @@ function rows(){
  const q=plain($('aq').value.trim()),s=$('as').value,ten=Object.fromEntries(st.tai_khoan.map(x=>[x.id,x.ten]));
  const r=db.items.filter(m=>(s==='*'||m.state===s)&&(!q||plain([m.name,m.who,m.tel,ten[m.owner]||''].join(' ')).includes(q)));
  $('acount').textContent=loadErr||r.length+' món'+(st.so_mon>db.items.length?`, đang hiện ${db.items.length} món mới nhất trong ${st.so_mon}`:'');
- $('rows').innerHTML=r.map(m=>`<div class="row"><button class="open" data-open="${esc(m.id)}" aria-label="Xem ${esc(m.name)}"><span class="pic">${pic(m)}</span></button><div><b>${esc(m.name)}</b><span class="small">${esc(m.who)}${ten[m.owner]?' (@'+esc(ten[m.owner])+')':''}, ${ago(m.at).toLowerCase()}</span></div><strong>${money(m.price)}</strong><select data-state="${esc(m.id)}" aria-label="Trạng thái của ${esc(m.name)}">${[['','Đang bán'],['Đang giữ','Đang giữ'],['Đã pass','Đã pass']].map(([v,t])=>`<option value="${v}"${v===m.state?' selected':''}>${t}</option>`).join('')}</select><div class="own"><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn d" data-act="kill" data-id="${esc(m.id)}">Xóa</button></div></div>`).join('')||'<p>Không có món nào khớp.</p>';
+ $('rows').innerHTML=r.map(m=>`<div class="row"><button class="open" data-open="${esc(m.id)}" aria-label="Xem ${esc(m.name)}"><span class="pic">${pic(m)}</span></button><div><b>${esc(m.name)}</b><span class="small">${esc(m.who)}${ten[m.owner]?' (@'+esc(ten[m.owner])+')':''}, ${ago(m.at).toLowerCase()}</span></div><strong>${price(m)}</strong><select data-state="${esc(m.id)}" aria-label="Trạng thái của ${esc(m.name)}">${[['','Đang bán'],['Đang giữ','Đang giữ'],['Đã pass','Đã pass']].map(([v,t])=>`<option value="${v}"${v===m.state?' selected':''}>${t}</option>`).join('')}</select><div class="own"><button class="btn o" data-act="edit" data-id="${esc(m.id)}">Sửa</button><button class="btn d" data-act="kill" data-id="${esc(m.id)}">Xóa</button></div></div>`).join('')||'<p>Không có món nào khớp.</p>';
 }
 $('aq').oninput=$('as').onchange=()=>{if(st)rows()};
 $('rows').onchange=async e=>{const t=e.target,id=t.dataset.state;if(!id)return;t.disabled=true;
- try{ok(await sb.from('mon_do').update({trang_thai:t.value}).eq('id',id).select().single());await load();toast('Đã đổi trạng thái')}
+ try{if(await setState(find(id),t.value))toast('Đã đổi trạng thái');else rows()}
  catch(x){console.error(x);rows();toast('Chưa đổi được. Kiểm tra mạng rồi thử lại.')}};
 function kill(m){$('cfmp').textContent=`"${m.name}" của ${m.who} sẽ bị xóa và không khôi phục được.`;$('cfm').showModal();
  $('cfmy').onclick=async()=>{$('cfmy').disabled=true;
@@ -328,7 +347,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-open
   try{
    if(d.act==='edit')edit(m);
    else if(d.act==='kill')kill(m);
-   else if(st){ok(await sb.from('mon_do').update({trang_thai:m.state===st?'':st}).eq('id',m.id).select().single());await load()}
+   else if(st)await setState(m,m.state===st?'':st);
    else{ok(await sb.from('mon_do').delete().eq('id',m.id).select().single());await load();
     toast('Đã xóa món',async()=>{const {error}=await sb.from('mon_do').insert({id:m.id,tao_luc:new Date(m.at).toISOString(),...toRow(m)});await load();if(error)toast('Không hoàn tác được')})}
   }catch(x){console.error(x);toast('Chưa làm được. Kiểm tra mạng rồi thử lại.')}}});
